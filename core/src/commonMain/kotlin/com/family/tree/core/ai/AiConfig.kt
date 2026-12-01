@@ -95,11 +95,15 @@ data class AiConfig(
 }
 
 /**
- * Moves settings saved with the retired `gpt-4o-mini` (API shutdown 2027-01-14) to
- * [AiPresets.OPENAI_GPT6_LUNA]; everything else, including API keys, is kept as is.
+ * Moves settings saved with retired/superseded preset models (`gpt-4o-mini`, `gemini-2.5-flash`,
+ * `gemini-3.8-flash`) to their current replacements; everything else, including API keys, is kept as is.
  */
-fun AiConfig.withMigratedModel(): AiConfig =
-    if (provider == "OPENAI" && model == "gpt-4o-mini") copy(model = AiPresets.OPENAI_GPT6_LUNA.model) else this
+fun AiConfig.withMigratedModel(): AiConfig = when {
+    provider == "OPENAI" && model == "gpt-4o-mini" -> copy(model = AiPresets.OPENAI_GPT6_LUNA.model)
+    provider == "GOOGLE" && (model == "gemini-2.5-flash" || model == "gemini-3.8-flash") ->
+        copy(model = AiPresets.GOOGLE_GEMINI_4_HYDROGEN.model)
+    else -> this
+}
 
 /** A named [AiConfig] shown in the presets dropdown. */
 data class AiPreset(val name: String, val config: AiConfig)
@@ -117,18 +121,18 @@ object AiPresets {
     
 
     
-    val GOOGLE_GEMINI_3_8_FLASH = AiConfig(
+    val GOOGLE_GEMINI_4_HYDROGEN = AiConfig(
         provider = "GOOGLE",
-        model = "gemini-3.8-flash",
+        model = "gemini-4-hydrogen",
         temperature = 0.7,
         maxTokens = 4000
     )
 
-    val GOOGLE_GEMINI_2_5_FLASH = AiConfig(
+    val GOOGLE_GEMINI_4_NEON = AiConfig(
         provider = "GOOGLE",
-        model = "gemini-2.5-flash",
+        model = "gemini-4-neon",
         temperature = 0.7,
-        maxTokens = 4000
+        maxTokens = 8192
     )
 
     val OLLAMA_GEMMA_4_E4B = AiConfig(
@@ -152,8 +156,8 @@ object AiPresets {
     fun getAllPresets(): List<AiPreset> = listOf(
         AiPreset("OpenAI GPT-6 Luna (recommended)", OPENAI_GPT6_LUNA),
 
-        AiPreset("Google Gemini 3.8 Flash", GOOGLE_GEMINI_3_8_FLASH),
-        AiPreset("Google Gemini 2.5 Flash", GOOGLE_GEMINI_2_5_FLASH),
+        AiPreset("Google Gemini 4 Hydrogen", GOOGLE_GEMINI_4_HYDROGEN),
+        AiPreset("Google Gemini 4 Neon", GOOGLE_GEMINI_4_NEON),
 
         AiPreset("Ollama Gemma 4 E4B (local)", OLLAMA_GEMMA_4_E4B),
         

@@ -1,10 +1,16 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.41. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.42. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
-## 2.1.x Versions (June - November 2026)
+## 2.1.x Versions (June - December 2026)
 
-**v2.1.41** (2026-11-10) — Current release
+**v2.1.42** (2026-12-01) — Current release
+
+* **Google Gemini 4 Migration:** Replaced legacy `gemini-2.5-flash` and `gemini-3.8-flash` presets with **Gemini 4 Hydrogen** (`gemini-4-hydrogen`, `thinkingLevel=LOW`) and **Gemini 4 Neon** (`gemini-4-neon`, `thinkingLevel=MEDIUM`, `maxTokens=8192`). Existing saved configs using `gemini-2.5-flash` or `gemini-3.8-flash` are migrated automatically to `gemini-4-hydrogen`, and the Google STT connection test now uses `gemini-4-hydrogen`.
+* **Gemini 4 Client Compatibility:** Updated `GoogleClient` to omit the deprecated `temperature` parameter on Gemini 4 models, send `generationConfig.thinkingConfig.thinkingLevel`, and filter out `thought` response parts when extracting text.
+* **Dependencies:** Updated Android Gradle Plugin to 9.5.3, Android compileSdk to 37.1, Android Compose BOM to 2026.11.01, Ktor to 3.6.2, kotlinx-serialization to 1.13.0, and Koog to 1.4.0; updated versions table in `README.md`.
+
+**v2.1.41** (2026-11-10)
 
 * **Dependencies:** Updated Android Gradle Plugin to 9.5.1 and Ktor to 3.6.1.
 * **Documentation:** Updated dependency versions in README.md.

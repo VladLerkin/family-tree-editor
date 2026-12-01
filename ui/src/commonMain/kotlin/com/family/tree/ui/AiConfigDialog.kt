@@ -627,8 +627,8 @@ fun AiConfigDialog(
                                 
                                 if (sttEquivalentProvider != null) {
                                     val defaultModelForStt = when (sttEquivalentProvider) {
-                                        "GOOGLE" -> "gemini-2.5-flash"
-                                        "OPENAI" -> "gpt-6-luna"
+                                        "GOOGLE" -> AiPresets.GOOGLE_GEMINI_4_HYDROGEN.model
+                                        "OPENAI" -> AiPresets.OPENAI_GPT6_LUNA.model
                                         else -> currentConfig.model
                                     }
                                     val sttConfig = currentConfig.copy(

@@ -83,12 +83,12 @@ The project uses **Gradle Version Catalog** for centralized dependency managemen
 |-----------|---------|
 | Kotlin | 2.4.21 |
 | Compose Multiplatform | 1.12.2 |
-| Android Compose BOM | 2026.09.00 |
+| Android Compose BOM | 2026.11.01 |
 | Gradle | 9.8.1 |
-| Android Gradle Plugin | 9.5.1 |
-| Ktor | 3.6.1 |
+| Android Gradle Plugin | 9.5.3 |
+| Ktor | 3.6.2 |
 | JDK | 25 |
-| Koog | 1.3.0 |
+| Koog | 1.4.0 |
 | Android Target SDK | 37 |
 
 ## 🐛 Troubleshooting

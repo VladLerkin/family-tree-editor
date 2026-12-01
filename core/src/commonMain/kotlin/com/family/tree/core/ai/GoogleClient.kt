@@ -16,6 +16,7 @@ class GoogleClient : BaseAiClient() {
         val baseUrl = config.baseUrl.ifBlank { "https://generativelanguage.googleapis.com/v1" }
         val url = "$baseUrl/models/${config.model}:generateContent?key=$apiKey"
         
+        val isGemini4 = config.model.startsWith("gemini-4")
         val requestBody = buildJsonObject {
             putJsonArray("contents") {
                 addJsonObject {
@@ -27,8 +28,17 @@ class GoogleClient : BaseAiClient() {
                 }
             }
             putJsonObject("generationConfig") {
-                put("temperature", config.temperature)
+                // temperature is deprecated/ignored on Gemini 4 models.
+                if (!isGemini4) {
+                    put("temperature", config.temperature)
+                }
                 put("maxOutputTokens", config.maxTokens)
+                if (isGemini4) {
+                    val thinkingLevel = if (config.model == "gemini-4-hydrogen") "LOW" else "MEDIUM"
+                    putJsonObject("thinkingConfig") {
+                        put("thinkingLevel", thinkingLevel)
+                    }
+                }
             }
             // Add safety settings to avoid false blocks
             // for genealogical content (names, dates, family relationships)
@@ -86,7 +96,13 @@ class GoogleClient : BaseAiClient() {
             throw Exception("No parts in Google Gemini response")
         }
         
-        val text = parts[0].jsonObject["text"]?.jsonPrimitive?.content
+        val text = parts
+            .map { it.jsonObject }
+            .filter { it["thought"]?.jsonPrimitive?.booleanOrNull != true }
+            .mapNotNull { it["text"]?.jsonPrimitive?.contentOrNull }
+            .joinToString("")
+            .ifEmpty { null }
+            ?: parts[0].jsonObject["text"]?.jsonPrimitive?.contentOrNull
         
         if (text == null) {
             throw Exception("No text in Google Gemini response")
