@@ -1,0 +1,69 @@
+// Routes Maven Central downloads through Google's public mirror first,
+// keeping Maven Central last as a fallback for newly published artifacts
+// not yet synced to the mirror. This avoids GitHub Actions shared-IP
+// 403/429 blocks and transient failures against repo.maven.apache.org.
+
+import org.gradle.api.artifacts.dsl.RepositoryHandler
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+def central = ~/^https:\/\/(repo\.maven\.apache\.org|repo1\.maven\.org)\/maven2\/?/
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def fallbackName = 'mavenCentralBehindMirror'
+
+def addFallback = { RepositoryHandler repositories ->
+    repositories.maven {
+        name = fallbackName
+        url = 'https://repo.maven.apache.org/maven2/'
+    }
+}
+
+def toMirror = { RepositoryHandler repositories ->
+    def hasFallback = false
+    // Use `all` (not `configureEach`) because we add/reorder the fallback repository.
+    repositories.all { repository ->
+        if (repository.name == fallbackName) {
+            return
+        }
+        if (repository instanceof MavenArtifactRepository) {
+            def url = repository.url.toString()
+            if (url =~ central) {
+                // Rewrite in place to preserve relative order with google(), etc.
+                repository.url = url.replaceFirst(central, mirror)
+                if (!hasFallback) {
+                    hasFallback = true
+                    addFallback(repositories)
+                    return
+                }
+            }
+        }
+        // Keep Maven Central last if additional repositories are added later.
+        def last = repositories.findByName(fallbackName)
+        if (hasFallback && last != null && !repositories.last().is(last)) {
+            repositories.remove(last)
+            repositories.add(last)
+        }
+    }
+}
+
+beforeSettings { settings ->
+    toMirror(settings.buildscript.repositories)
+    toMirror(settings.pluginManagement.repositories)
+    toMirror(settings.dependencyResolutionManagement.repositories)
+}
+
+settingsEvaluated { settings ->
+    // Included builds without explicit plugin repositories default to Gradle Plugin Portal,
+    // which redirects non-plugin dependencies back to Maven Central.
+    if (settings.pluginManagement.repositories.isEmpty()) {
+        settings.pluginManagement.repositories { repositories ->
+            maven { url = mirror }
+            gradlePluginPortal()
+            addFallback(repositories)
+        }
+    }
+}
+
+allprojects { project ->
+    toMirror(project.buildscript.repositories)
+    toMirror(project.repositories)
+}

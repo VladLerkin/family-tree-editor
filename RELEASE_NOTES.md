@@ -1,10 +1,15 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.42. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.43. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
 ## 2.1.x Versions (June - December 2026)
 
-**v2.1.42** (2026-12-01) — Current release
+**v2.1.43** (2026-12-01) — Current release
+
+* **CI & Release Reliability:** Added a Gradle init script (`.github/gradle/00-maven-central-mirror.init.gradle`) to route Maven Central requests through Google's public Maven Central mirror first (with `repo.maven.apache.org` as fallback) across Android, Desktop, and iOS GitHub Actions jobs to avoid shared-IP 403/429 blocks and transient failures.
+* **Workflow Diagnostics & Matrix Handling:** Enabled `fail-fast: false` for desktop matrix builds in CI and Release workflows, and added `--stacktrace` to Android and Desktop release Gradle tasks for clearer build error reporting.
+
+**v2.1.42** (2026-12-01)
 
 * **Google Gemini 4 Migration:** Replaced legacy `gemini-2.5-flash` and `gemini-3.8-flash` presets with **Gemini 4 Hydrogen** (`gemini-4-hydrogen`, `thinkingLevel=LOW`) and **Gemini 4 Neon** (`gemini-4-neon`, `thinkingLevel=MEDIUM`, `maxTokens=8192`). Existing saved configs using `gemini-2.5-flash` or `gemini-3.8-flash` are migrated automatically to `gemini-4-hydrogen`, and the Google STT connection test now uses `gemini-4-hydrogen`.
 * **Gemini 4 Client Compatibility:** Updated `GoogleClient` to omit the deprecated `temperature` parameter on Gemini 4 models, send `generationConfig.thinkingConfig.thinkingLevel`, and filter out `thought` response parts when extracting text.
