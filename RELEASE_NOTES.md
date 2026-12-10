@@ -1,10 +1,14 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.46. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.47. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
 ## 2.1.x Versions (June - December 2026)
 
-**v2.1.46** (2026-12-10) — Current release
+**v2.1.47** (2026-12-10) — Current release
+
+* **Android Build Fix:** Configured `compileSdk` with `minorApiLevel = 1` (Android API `37.1`) in `:ui` and `:core` to satisfy Compose `1.13.0` AAR metadata checks in release builds.
+
+**v2.1.46** (2026-12-10)
 
 * **Android Updates & Play Protect Compatibility:** Removed `REQUEST_INSTALL_PACKAGES` permission, `FileProvider`, and in-app APK downloading on Android. In-app update checks, top-bar update chip, About dialog check button, and release notes dialog remain intact, while tapping **Download Update** now opens the APK / GitHub Release link directly in the system browser. Desktop (macOS/Windows/Linux) in-app download and installer launch remain unchanged.
 
