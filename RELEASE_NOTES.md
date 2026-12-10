@@ -1,10 +1,15 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.43. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.44. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
 ## 2.1.x Versions (June - December 2026)
 
-**v2.1.43** (2026-12-01) — Current release
+**v2.1.44** (2026-12-10) — Current release
+
+* **Dependencies:** Updated Kotlin to 2.5.0, Compose Multiplatform to 1.13.0, and Android Compose BOM to 2026.12.00.
+* **Documentation:** Updated dependency versions and badges in `README.md`.
+
+**v2.1.43** (2026-12-01)
 
 * **CI & Release Reliability:** Added a Gradle init script (`.github/gradle/00-maven-central-mirror.init.gradle`) to route Maven Central requests through Google's public Maven Central mirror first (with `repo.maven.apache.org` as fallback) across Android, Desktop, and iOS GitHub Actions jobs to avoid shared-IP 403/429 blocks and transient failures.
 * **Workflow Diagnostics & Matrix Handling:** Enabled `fail-fast: false` for desktop matrix builds in CI and Release workflows, and added `--stacktrace` to Android and Desktop release Gradle tasks for clearer build error reporting.
