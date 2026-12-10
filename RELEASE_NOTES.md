@@ -1,10 +1,16 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.44. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.45. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
 ## 2.1.x Versions (June - December 2026)
 
-**v2.1.44** (2026-12-10) — Current release
+**v2.1.45** (2026-12-10) — Current release
+
+* **In-App Auto-Updates:** Added automatic GitHub Releases update checking on startup and manual checks in the About dialog/screen, with one-click download and installation support for macOS (`.dmg`), Windows (`.msi`), Linux (`.deb`), and Android (`.apk` via `FileProvider`), plus an update chip in the top bar and unit tests in `AppUpdaterTest`.
+* **About Screen:** Fixed `AboutScreen` to display the actual `BuildConfig.APP_VERSION` instead of hardcoded `1.0.0`.
+* **Documentation:** Added a **Quick Start (For Users)** section to `README.md` covering installation, creating/importing trees, and initial AI/Voice/Autoresearch setup, alongside a dedicated **Building from Source (For Developers)** section.
+
+**v2.1.44** (2026-12-10)
 
 * **Dependencies:** Updated Kotlin to 2.5.0, Compose Multiplatform to 1.13.0, and Android Compose BOM to 2026.12.00.
 * **Documentation:** Updated dependency versions and badges in `README.md`.

@@ -1,10 +1,13 @@
 package com.family.tree.desktop
 
+import androidx.compose.runtime.remember
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import com.family.tree.core.di.initKoin
 import com.family.tree.core.di.platformModule
+import com.family.tree.core.update.AppUpdateManager
+import com.family.tree.core.update.DesktopAppUpdateInstaller
 import com.family.tree.ui.App
 import com.family.tree.ui.AppActions
 import com.family.tree.ui.di.uiModule
@@ -14,6 +17,13 @@ fun main() {
         additionalModules = listOf(uiModule, platformModule)
     )
     application {
+        val updateManager = remember {
+            AppUpdateManager(
+                installer = DesktopAppUpdateInstaller(
+                    onRequestAppExit = ::exitApplication,
+                ),
+            )
+        }
         Window(onCloseRequest = ::exitApplication, title = "Family Tree") {
         MenuBar {
             Menu("File") {
@@ -60,7 +70,7 @@ fun main() {
                 Item("About") { AppActions.showAbout() }
             }
         }
-        App()
+        App(updateManager = updateManager)
         }
     }
 }

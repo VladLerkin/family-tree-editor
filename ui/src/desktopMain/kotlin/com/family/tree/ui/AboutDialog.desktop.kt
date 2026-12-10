@@ -15,7 +15,7 @@ import java.net.URI
 actual fun AboutDialog(onDismiss: () -> Unit) {
     DialogWindow(
         onCloseRequest = onDismiss,
-        state = DialogState(width = 450.dp, height = 300.dp),
+        state = DialogState(width = 460.dp, height = 360.dp),
         title = "About $APP_NAME",
         resizable = false
     ) {

@@ -1,6 +1,8 @@
 package com.family.tree.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -9,6 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.family.tree.core.BuildConfig
+import com.family.tree.core.update.UpdateState
 
 const val APP_NAME = "Family Tree Editor"
 const val AUTHOR_EMAIL = "domfindus@gmail.com"
@@ -34,6 +37,9 @@ fun AboutDialogContent(
         .fillMaxWidth()
         .padding(24.dp)
 ) {
+    val updateController = LocalAppUpdateController.current
+    val updateState = updateController.state
+
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -47,10 +53,64 @@ fun AboutDialogContent(
             )
         }
 
-        Text(
-            text = "Version v${BuildConfig.APP_VERSION}",
-            fontSize = 14.sp
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Version v${BuildConfig.APP_VERSION}",
+                fontSize = 14.sp
+            )
+
+            if (updateController.canCheckUpdates) {
+                val hasUpdate = updateState is UpdateState.Available ||
+                    updateState is UpdateState.Downloading ||
+                    updateState is UpdateState.ReadyToInstall
+                TextButton(
+                    onClick = {
+                        if (hasUpdate) updateController.onOpenUpdateDialog()
+                        else updateController.onCheckUpdates()
+                    },
+                    enabled = updateState !is UpdateState.Checking,
+                ) {
+                    Icon(
+                        Icons.Default.CloudDownload,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        when (updateState) {
+                            is UpdateState.Checking -> "Checking..."
+                            is UpdateState.Available -> "Update to v${updateState.info.version}"
+                            is UpdateState.Downloading -> "Downloading..."
+                            is UpdateState.ReadyToInstall -> "Install v${updateState.info.version}"
+                            else -> "Check for Updates"
+                        },
+                        fontSize = 13.sp,
+                    )
+                }
+            }
+        }
+
+        when (updateState) {
+            is UpdateState.UpToDate -> {
+                Text(
+                    text = "You're up to date (v${updateState.currentVersion})",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            is UpdateState.Error -> {
+                Text(
+                    text = updateState.message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            else -> Unit
+        }
 
         Text(
             text = "This program is free software.",

@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.family.tree.ui.AppActions
+import com.family.tree.ui.AppUpdateChip
 import com.family.tree.ui.ExitAppAction
 import com.family.tree.ui.PlatformEnv
 
@@ -27,6 +28,7 @@ fun MainTopAppBar(
         TopAppBar(
             title = { Text("Family Tree Editor") },
             actions = {
+                AppUpdateChip()
                 IconButton(onClick = { showMenu = true }) {
                     Icon(
                         imageVector = Icons.Filled.MoreVert,
@@ -75,6 +77,7 @@ fun MainTopAppBar(
         ) {
             Text("Family Tree Editor", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.weight(1f))
+            AppUpdateChip()
             Text("${(scale * 100).toInt()}%", modifier = Modifier.width(56.dp), textAlign = TextAlign.Center)
         }
     }

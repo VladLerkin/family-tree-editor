@@ -14,9 +14,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.family.tree.android.update.AndroidAppUpdateInstaller
 import com.family.tree.core.ai.AiSettingsStorage
 import com.family.tree.core.di.initKoin
 import com.family.tree.core.di.platformModule
+import com.family.tree.core.update.AppUpdateManager
 import com.family.tree.ui.App
 import com.family.tree.ui.PermissionRationaleDialog
 import com.family.tree.ui.di.uiModule
@@ -74,8 +76,10 @@ class MainActivity : ComponentActivity() {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
         
+        val updateManager = AppUpdateManager(AndroidAppUpdateInstaller(applicationContext))
+
         setContent {
-            App()
+            App(updateManager = updateManager)
             
             if (showPermissionDialog) {
                 PermissionRationaleDialog(
