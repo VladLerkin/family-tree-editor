@@ -41,7 +41,7 @@ fun UpdateInstallAction.buttonLabel(): String = when (this) {
     UpdateInstallAction.MACOS_DMG -> "Download & Open .dmg"
     UpdateInstallAction.WINDOWS_MSI -> "Download & Install .msi"
     UpdateInstallAction.LINUX_DEB -> "Download .deb"
-    UpdateInstallAction.ANDROID_APK -> "Download & Install APK"
+    UpdateInstallAction.ANDROID_APK -> "Download Update"
 }
 
 @Composable
