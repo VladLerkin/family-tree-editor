@@ -1,10 +1,15 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.47. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.48. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
 ## 2.1.x Versions (June - December 2026)
 
-**v2.1.47** (2026-12-10) — Current release
+**v2.1.48** (2026-12-14) — Current release
+
+* **Support the Project:** Added a "Support the Project" DonationAlerts button (opened in the system browser) to `AboutDialog` and `AboutScreen`, and added a DonationAlerts badge and section to `README.md`.
+* **Maintenance:** Added `README.md` version sync check to the `update-dependencies` skill.
+
+**v2.1.47** (2026-12-10)
 
 * **Android Build Fix:** Configured `compileSdk` with `minorApiLevel = 1` (Android API `37.1`) in `:ui` and `:core` to satisfy Compose `1.13.0` AAR metadata checks in release builds.
 

@@ -3,10 +3,12 @@ package com.family.tree.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -16,6 +18,7 @@ import com.family.tree.core.update.UpdateState
 const val APP_NAME = "Family Tree Editor"
 const val AUTHOR_EMAIL = "domfindus@gmail.com"
 const val GITHUB_URL = "https://github.com/VladLerkin/family-tree-editor"
+const val DONATION_URL = "https://www.donationalerts.com/r/vladlerkin"
 
 /**
  * Expect declaration for AboutDialog.
@@ -158,6 +161,19 @@ fun AboutDialogContent(
             fontSize = 14.sp,
             modifier = Modifier.fillMaxWidth()
         )
+
+        OutlinedButton(
+            onClick = { onOpenUrl(DONATION_URL) }
+        ) {
+            Icon(
+                Icons.Default.Favorite,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+                tint = Color(0xFFF57507)
+            )
+            Spacer(Modifier.width(6.dp))
+            Text("Support the Project")
+        }
 
         if (showDismissButton) {
             Spacer(modifier = Modifier.weight(1f))

@@ -5,6 +5,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue.svg?logo=kotlin)](http://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-brightgreen)](https://www.jetbrains.com/lp/compose-multiplatform/)
 [![Gradle](https://img.shields.io/badge/Gradle-9.8.1-02303A.svg?logo=gradle)](https://gradle.org)
+[![Support the Project](https://img.shields.io/badge/Support%20the%20Project-DonationAlerts-F57507.svg)](https://www.donationalerts.com/r/vladlerkin)
 
 ## ✨ Features
 
@@ -157,6 +158,18 @@ See [iOS Troubleshooting Guide](docs/iOS_TROUBLESHOOTING.md)
 
 See [AI Troubleshooting Guide](docs/AI_TROUBLESHOOTING.md)
 </details>
+
+## ❤️ Support the Project
+
+**Family Tree Editor** is a free, open-source project built and maintained to help people research, preserve, and visualize their family history.
+
+If you find this project useful and would like to support its ongoing development, you can make a donation via DonationAlerts:
+
+[![Support via DonationAlerts](https://img.shields.io/badge/Support%20via%20DonationAlerts-F57507?style=for-the-badge)](https://www.donationalerts.com/r/vladlerkin)
+
+👉 [https://www.donationalerts.com/r/vladlerkin](https://www.donationalerts.com/r/vladlerkin)
+
+Thank you for supporting open-source! 🙏
 
 ## 📝 License
 
