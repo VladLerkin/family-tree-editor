@@ -292,6 +292,61 @@ def check_github_actions():
 
         print(f"{full_action:<35} | {current_ver:<15} | {latest_tag:<15} | {latest_major:<15} | {status:<12} | {files_str}")
 
+
+def check_readme_versions():
+    from pathlib import Path
+
+    readme_path = Path("README.md")
+    toml_path = Path("gradle/libs.versions.toml")
+    wrapper_path = Path("gradle/wrapper/gradle-wrapper.properties")
+
+    if not readme_path.exists() or not toml_path.exists():
+        return
+
+    readme = readme_path.read_text(encoding="utf-8")
+    with open(toml_path, "rb") as f:
+        toml_versions = tomllib.load(f).get("versions", {})
+
+    gradle_ver = None
+    if wrapper_path.exists():
+        m = re.search(r"gradle-([\d.]+)-", wrapper_path.read_text(encoding="utf-8"))
+        if m:
+            gradle_ver = m.group(1)
+
+    checks = [
+        ("Badge: Kotlin", r"badge/Kotlin-([\d.]+)-", toml_versions.get("kotlin")),
+        ("Badge: Compose Multiplatform", r"badge/Compose%20Multiplatform-([\d.]+)-", toml_versions.get("compose")),
+        ("Badge: Gradle", r"badge/Gradle-([\d.]+)-", gradle_ver),
+        ("Table: Kotlin", r"\|\s*Kotlin\s*\|\s*([\d.]+)\s*\|", toml_versions.get("kotlin")),
+        ("Table: Compose Multiplatform", r"\|\s*Compose Multiplatform\s*\|\s*([\d.]+)\s*\|", toml_versions.get("compose")),
+        ("Table: Android Compose BOM", r"\|\s*Android Compose BOM\s*\|\s*([\d.]+)\s*\|", toml_versions.get("compose-bom")),
+        ("Table: Gradle", r"\|\s*Gradle\s*\|\s*([\d.]+)\s*\|", gradle_ver),
+        ("Table: Android Gradle Plugin", r"\|\s*Android Gradle Plugin\s*\|\s*([\d.]+)\s*\|", toml_versions.get("agp")),
+        ("Table: Ktor", r"\|\s*Ktor\s*\|\s*([\d.]+)\s*\|", toml_versions.get("ktor")),
+        ("Table: JDK", r"\|\s*JDK\s*\|\s*(\d+)\s*\|", toml_versions.get("java")),
+        ("Table: Koog", r"\|\s*Koog\s*\|\s*([\d.]+)\s*\|", toml_versions.get("koog")),
+        ("Table: Android Target SDK", r"\|\s*Android Target SDK\s*\|\s*(\d+)\s*\|", toml_versions.get("android-targetSdk")),
+    ]
+
+    print("\n" + "=" * 120)
+    print("README.md Version Sync")
+    print("=" * 120)
+    print(f"{'Entry':<35} | {'README':<15} | {'Expected':<15} | {'Status'}")
+    print("-" * 120)
+
+    for label, pattern, expected in checks:
+        if not expected:
+            continue
+        m = re.search(pattern, readme)
+        if not m:
+            print(f"{label:<35} | {'Missing':<15} | {expected:<15} | Outdated")
+        elif m.group(1) != expected:
+            print(f"{label:<35} | {m.group(1):<15} | {expected:<15} | Outdated")
+        else:
+            print(f"{label:<35} | {m.group(1):<15} | {expected:<15} | Up-to-date")
+
+
 if __name__ == '__main__':
     check_dependencies()
     check_github_actions()
+    check_readme_versions()
