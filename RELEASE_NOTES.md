@@ -1,10 +1,15 @@
 # Release Notes
 
-This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.48. It highlights when new features were added, bug fixes, and CI/CD improvements.
+This document contains the release history of the Family Tree Editor project, from the first commits to the current version 2.1.49. It highlights when new features were added, bug fixes, and CI/CD improvements.
 
 ## 2.1.x Versions (June - December 2026)
 
-**v2.1.48** (2026-12-14) — Current release
+**v2.1.49** (2026-12-17) — Current release
+
+* **Dependencies:** Updated Ktor from 3.6.2 to 3.6.3.
+* **Documentation:** Updated Ktor version in `README.md`.
+
+**v2.1.48** (2026-12-14)
 
 * **Support the Project:** Added a "Support the Project" DonationAlerts button (opened in the system browser) to `AboutDialog` and `AboutScreen`, and added a DonationAlerts badge and section to `README.md`.
 * **Maintenance:** Added `README.md` version sync check to the `update-dependencies` skill.

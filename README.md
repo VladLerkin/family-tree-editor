@@ -122,7 +122,7 @@ The project uses **Gradle Version Catalog** for centralized dependency managemen
 | Android Compose BOM | 2026.12.00 |
 | Gradle | 9.8.1 |
 | Android Gradle Plugin | 9.5.3 |
-| Ktor | 3.6.2 |
+| Ktor | 3.6.3 |
 | JDK | 25 |
 | Koog | 1.4.0 |
 | Android Target SDK | 37 |
