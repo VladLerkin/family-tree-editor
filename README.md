@@ -124,7 +124,7 @@ The project uses **Gradle Version Catalog** for centralized dependency managemen
 | Android Gradle Plugin | 9.5.3 |
 | Ktor | 3.6.3 |
 | JDK | 25 |
-| Koog | 1.4.0 |
+| Koog | 1.5.0 |
 | Android Target SDK | 37 |
 
 ## 🐛 Troubleshooting
